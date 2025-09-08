@@ -1,0 +1,46 @@
+<div class="vh-100 d-flex align-items-center" 
+     style="background: url('doctor.jpg') no-repeat center center; background-size: cover;">
+  
+  <div class="container">
+    <div class="row justify-content-end">
+      <div class="col-md-4 col-sm-12">
+        <div class="card p-4 shadow-lg" style="border-radius: 15px; background: rgba(255,255,255,0.9);">
+          <h3 class="text-center mb-4">Login</h3>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+            <!-- Email -->
+            <div class="mb-3">
+              <input class="form-control" placeholder="Email" formControlName="email" required>
+              <div class="text-danger small mt-1" 
+                   *ngIf="loginForm.get('email')?.hasError('required') && isSubmitted">
+                Email is required.
+              </div>
+              <div class="text-danger small mt-1" 
+                   *ngIf="loginForm.get('email')?.hasError('pattern') && isSubmitted">
+                Invalid email format.
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <input type="password" class="form-control" placeholder="Password" formControlName="password" required>
+              <div class="text-danger small mt-1" 
+                   *ngIf="loginForm.get('password')?.hasError('required') && isSubmitted">
+                Password is required.
+              </div>
+              <div class="text-danger small mt-1" 
+                   *ngIf="loginForm.get('password')?.hasError('pattern') && isSubmitted">
+                Password must contain letters and numbers (min 6 characters).
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
